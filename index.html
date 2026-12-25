@@ -1,41 +1,164 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.webmanifest">
-<title>PROJECT: REBIRTH</title><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Your real-life RPG self-improvement tracker">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icon-512.png">
+  <title>PROJECT: REBIRTH</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-<header><div class="eyebrow">YOUR REAL-LIFE RPG</div><h1>PROJECT: REBIRTH</h1><p>Small wins. Compounding stats. Your next level starts today.</p></header>
+
+<header class="main-header">
+  <div class="eyebrow">✦ YOUR REAL-LIFE RPG ✦</div>
+  <h1>PROJECT: REBIRTH</h1>
+  <p>Forge your character. Master your attributes. Build your legacy.</p>
+  <div class="header-divider"></div>
+</header>
+
 <main>
-<section class="hero">
-  <div><div class="muted">CURRENT LEVEL</div><div class="level" id="level">1</div><div id="rank">Rookie</div></div>
-  <div class="xpbox"><div class="row"><span>XP</span><b id="xp">0 / 100</b></div><div class="bar"><i id="xpbar"></i></div><div class="muted" id="totalxp">0 total XP earned</div></div>
-</section>
-<section class="stats">
-  <div class="stat"><span>INTELLIGENCE</span><b id="intelligence">1</b></div>
-  <div class="stat"><span>PHYSIQUE</span><b id="physique">1</b></div>
-  <div class="stat"><span>APPEARANCE</span><b id="appearance">1</b></div>
-  <div class="stat"><span>CHARISMA</span><b id="charisma">1</b></div>
-  <div class="stat"><span>DISCIPLINE</span><b id="discipline">1</b></div>
-</section>
-<section class="panel">
- <div class="sectionhead"><div><div class="eyebrow">DAILY QUESTS</div><h2 id="today"></h2></div><div class="score" id="score">0/0</div></div>
- <div id="quests"></div>
- <div class="addrow"><input id="newquest" placeholder="Add a custom mission…"><select id="category"><option value="intelligence">CAT / Study</option><option value="physique">Fitness</option><option value="appearance">Grooming</option><option value="charisma">Communication</option><option value="discipline">Discipline</option></select><button id="add">Add</button></div>
-</section>
-<section class="panel">
- <div class="eyebrow">YOUR CONSISTENCY</div><div class="streakrow"><div><b id="streak">0 days</b><span>Current streak</span></div><div><b id="done">0</b><span>Quests completed today</span></div><div><b id="days">0</b><span>Active days</span></div></div>
- <h3>Weekly activity</h3><div id="week" class="week"></div>
-</section>
-<section class="panel">
- <div class="eyebrow">DEFAULT MISSION LOADOUT</div>
- <p class="muted small">Edit or remove missions to fit your real schedule. Keep CAT preparation as your main quest.</p>
- <button class="secondary" id="reset">Restore suggested missions</button>
- <button class="secondary" id="export">Export backup</button>
- <label class="secondary upload">Import backup<input type="file" id="import" accept="application/json"></label>
-</section>
+
+  <!-- DAILY MOTIVATION -->
+  <section id="rb-quote" class="rb-quote">
+    Loading today's motivation...
+  </section>
+
+  <!-- PLAYER PROFILE -->
+  <section id="rb-profile" class="rb-profile">
+    <div class="rb-small">PROJECT: REBIRTH · PLAYER PROFILE</div>
+    <div class="rb-big">LEVEL <span id="rb-level">1</span></div>
+    <div class="rb-gold" id="rb-rank">ROOKIE</div>
+
+    <div class="rb-track" style="margin:12px 0 7px">
+      <span id="rb-levelbar" style="width:0%"></span>
+    </div>
+
+    <div class="rb-small">
+      <span id="rb-levelxp">0 / 100 XP</span> TO NEXT LEVEL
+    </div>
+
+    <div class="rb-metrics" style="margin-top:14px">
+      <div class="rb-metric">
+        <strong id="rb-total">0</strong>
+        <span class="rb-small">TOTAL XP</span>
+      </div>
+      <div class="rb-metric">
+        <strong id="rb-today">0</strong>
+        <span class="rb-small">TODAY XP</span>
+      </div>
+      <div class="rb-metric">
+        <strong id="rb-week">0</strong>
+        <span class="rb-small">7-DAY XP</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVE ATTRIBUTES -->
+  <section id="rb-attributes" class="rb-section">
+    <h3>✦ CHARACTER ATTRIBUTES</h3>
+    <div class="rb-grid" id="rb-attribute-grid"></div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="rb-achievements" class="rb-section">
+    <h3>🏆 ACHIEVEMENTS</h3>
+    <div id="rb-achievement-list"></div>
+  </section>
+
+  <!-- DAILY MISSIONS -->
+  <section class="panel">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">DAILY QUESTS</div>
+        <h2 id="today">Today's Missions</h2>
+      </div>
+      <div class="score" id="score">0/0</div>
+    </div>
+
+    <p class="muted small">
+      Complete your missions to earn XP and strengthen your character.
+      Drag the handle to change mission order.
+    </p>
+
+    <div id="quests"></div>
+
+    <div class="addrow">
+      <input id="newquest" placeholder="Create a new mission..." autocomplete="off">
+
+      <select id="category">
+        <option value="intelligence">Intelligence</option>
+        <option value="physique">Physique</option>
+        <option value="appearance">Appearance</option>
+        <option value="charisma">Charisma</option>
+        <option value="discipline">Discipline</option>
+      </select>
+
+      <button id="add">+ Add Mission</button>
+    </div>
+  </section>
+
+  <!-- CONSISTENCY -->
+  <section class="panel">
+    <div class="eyebrow">YOUR CONSISTENCY</div>
+
+    <div class="streakrow">
+      <div>
+        <b id="streak">0 days</b>
+        <span>Current streak</span>
+      </div>
+
+      <div>
+        <b id="done">0</b>
+        <span>Quests completed today</span>
+      </div>
+
+      <div>
+        <b id="days">0</b>
+        <span>Active days</span>
+      </div>
+    </div>
+
+    <h3>Weekly activity</h3>
+    <div id="week" class="week"></div>
+  </section>
+
+  <!-- DATA MANAGEMENT -->
+  <section class="panel">
+    <div class="eyebrow">SYSTEM SETTINGS</div>
+
+    <p class="muted small">
+      Manage your missions and protect your progress.
+      Your progress is saved locally on this device.
+    </p>
+
+    <button class="secondary" id="reset">
+      Restore suggested missions
+    </button>
+
+    <button class="secondary" id="export">
+      Export backup
+    </button>
+
+    <label class="secondary upload">
+      Import backup
+      <input type="file" id="import" accept="application/json">
+    </label>
+  </section>
+
 </main>
-<footer>Progress is stored on this device in your browser. Export a backup regularly.</footer>
-<script src="app.js"></script>
-</body></html>
+
+<footer>
+  <div class="eyebrow">PROJECT: REBIRTH</div>
+  <p>Every day is an opportunity to level up.</p>
+  <p class="muted small">Your journey. Your responsibility. Your legacy.</p>
+</footer>
+
+<script src="./app.js"></script>
+
+</body>
+</html>
